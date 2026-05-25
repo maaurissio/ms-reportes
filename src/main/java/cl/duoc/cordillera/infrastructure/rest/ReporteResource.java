@@ -3,6 +3,7 @@ package cl.duoc.cordillera.infrastructure.rest;
 import cl.duoc.cordillera.domain.model.Reporte;
 import cl.duoc.cordillera.application.service.ReporteService;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
@@ -60,6 +61,27 @@ public class ReporteResource {
     @GET
     public List<Reporte> getAllReportes() {
         return Reporte.listAll();
+    }
+
+    /**
+     * Endpoint para crear un nuevo reporte (KPI consolidado) en la base de datos local.
+     *
+     * @param reporte Datos del reporte a crear.
+     * @return El reporte creado con su ID asignado.
+     */
+    @POST
+    @Transactional
+    public Response createReporte(Reporte reporte) {
+        if (reporte.kpiCodigo == null || reporte.kpiCodigo.isBlank()) {
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity(Map.of("error", "El campo kpiCodigo es obligatorio"))
+                    .build();
+        }
+        reporte.id = null;
+        reporte.fechaCreacion = java.time.LocalDateTime.now();
+        reporte.fechaActualizacion = java.time.LocalDateTime.now();
+        reporte.persist();
+        return Response.status(Response.Status.CREATED).entity(reporte).build();
     }
 
     /**
