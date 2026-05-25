@@ -82,7 +82,7 @@ public class ReporteService {
         List<Reporte> reportes = Reporte.listAll();
         
         Map<String, Object> schema = new LinkedHashMap<>();
-        schema.put("titulo", "Plataforma de Monitoreo Gerencial - Universidad Cordillera");
+        schema.put("titulo", "Plataforma de Monitoreo Inteligente - Grupo Cordillera");
         schema.put("fechaGeneracion", LocalDateTime.now().toString());
         
         List<Map<String, Object>> kpisList = new ArrayList<>();
@@ -98,9 +98,12 @@ public class ReporteService {
         
         // Carga de datos semilla mockeados en memoria si la base de datos se encuentra vacía
         if (kpisList.isEmpty()) {
-            kpisList.add(createKpiMap("RET_2026", "Tasa de Retención Estudiantil", 84.5, "MOCK_SEMILLA"));
-            kpisList.add(createKpiMap("TIT_2026", "Tasa de Titulación Oportuna", 72.1, "MOCK_SEMILLA"));
-            kpisList.add(createKpiMap("EMP_2026", "Tasa de Empleabilidad 1er Año", 91.2, "MOCK_SEMILLA"));
+            kpisList.add(createKpiMap("VTA_TOT", "Ingresos por Ventas Totales", 125000000.0, "DEMO"));
+            kpisList.add(createKpiMap("TICKET_PROM", "Ticket Promedio por Cliente", 45600.0, "DEMO"));
+            kpisList.add(createKpiMap("ROT_INV", "Rotacion de Inventario (veces)", 6.8, "DEMO"));
+            kpisList.add(createKpiMap("ENT_REG", "Entregas a Tiempo (%)", 92.5, "DEMO"));
+            kpisList.add(createKpiMap("MGN_BRU", "Margen Bruto (%)", 38.2, "DEMO"));
+            kpisList.add(createKpiMap("STOCK_CRIT", "Productos con Stock Critico", 143.0, "DEMO"));
         }
         
         schema.put("kpis", kpisList);
@@ -235,22 +238,40 @@ public class ReporteService {
         List<Reporte> mockList = new ArrayList<>();
         
         Reporte r1 = new Reporte();
-        r1.kpiCodigo = "RET_2026";
-        r1.nombre = "Tasa de Retención Estudiantil";
-        r1.descripcion = "Porcentaje de alumnos que permanecen matriculados en la institución académica.";
-        r1.kpiValor = 84.5;
-        r1.estado = "SEMILLA";
-        r1.fechaActualizacion = LocalDateTime.now();
+        r1.kpiCodigo = "VTA_TOT"; r1.nombre = "Ingresos por Ventas Totales";
+        r1.descripcion = "Monto total de ingresos generados por ventas en el periodo evaluado.";
+        r1.kpiValor = 125000000.0; r1.estado = "DEMO"; r1.fechaActualizacion = LocalDateTime.now();
         mockList.add(r1);
 
         Reporte r2 = new Reporte();
-        r2.kpiCodigo = "TIT_2026";
-        r2.nombre = "Tasa de Titulación Oportuna";
-        r2.descripcion = "Tasa de titulación medida respecto a la duración teórica del programa formativo.";
-        r2.kpiValor = 72.1;
-        r2.estado = "SEMILLA";
-        r2.fechaActualizacion = LocalDateTime.now();
+        r2.kpiCodigo = "TICKET_PROM"; r2.nombre = "Ticket Promedio por Cliente";
+        r2.descripcion = "Valor promedio de compra realizada por cada cliente en las sucursales.";
+        r2.kpiValor = 45600.0; r2.estado = "DEMO"; r2.fechaActualizacion = LocalDateTime.now();
         mockList.add(r2);
+
+        Reporte r3 = new Reporte();
+        r3.kpiCodigo = "ROT_INV"; r3.nombre = "Rotacion de Inventario (veces)";
+        r3.descripcion = "Numero de veces que el inventario se renueva en un periodo determinado.";
+        r3.kpiValor = 6.8; r3.estado = "DEMO"; r3.fechaActualizacion = LocalDateTime.now();
+        mockList.add(r3);
+
+        Reporte r4 = new Reporte();
+        r4.kpiCodigo = "ENT_REG"; r4.nombre = "Entregas a Tiempo (%)";
+        r4.descripcion = "Porcentaje de pedidos entregados dentro del plazo comprometido al cliente.";
+        r4.kpiValor = 92.5; r4.estado = "DEMO"; r4.fechaActualizacion = LocalDateTime.now();
+        mockList.add(r4);
+
+        Reporte r5 = new Reporte();
+        r5.kpiCodigo = "MGN_BRU"; r5.nombre = "Margen Bruto (%)";
+        r5.descripcion = "Diferencia porcentual entre los ingresos por ventas y el costo de los bienes vendidos.";
+        r5.kpiValor = 38.2; r5.estado = "DEMO"; r5.fechaActualizacion = LocalDateTime.now();
+        mockList.add(r5);
+
+        Reporte r6 = new Reporte();
+        r6.kpiCodigo = "STOCK_CRIT"; r6.nombre = "Productos con Stock Critico";
+        r6.descripcion = "Cantidad de productos cuyo nivel de inventario se encuentra por debajo del minimo requerido.";
+        r6.kpiValor = 143.0; r6.estado = "DEMO"; r6.fechaActualizacion = LocalDateTime.now();
+        mockList.add(r6);
 
         return mockList;
     }

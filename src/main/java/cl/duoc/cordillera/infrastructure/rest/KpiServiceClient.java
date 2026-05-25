@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * Cliente REST declarativo utilizando MicroProfile Rest Client para la comunicación síncrona con el MS-KPIs.
- * Se asocia con la configuración 'quarkus.rest-client.kpi-api.url' en application.properties.
+ * Se asocia con la configuración 'quarkus.rest-client.ms-kpis-api.url' en application.properties.
  */
 @RegisterRestClient(configKey = "ms-kpis-api")
 @Path("/api/kpis")
