@@ -1,80 +1,49 @@
-# ms-reportes
+# MS-REPORTES
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+Microservicio de Reportes para la **Plataforma de Monitoreo Inteligente - Grupo Cordillera**.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+## Descripción
 
-## Running the application in dev mode
+MS-REPORTES expone endpoints REST para que el BFF consulte KPIs, construya dashboards y exporte reportes en formato PDF/Excel. Se comunica de forma síncrona con **MS-KPIs** para obtener indicadores cuando no están en su base de datos local.
 
-You can run your application in dev mode that enables live coding using:
+## Stack
+
+- **Java 21** + **Quarkus 3.34.5**
+- **PostgreSQL** (base de datos `reportes_db`)
+- **Hibernate ORM con Panache** (Active Record)
+- **MicroProfile Rest Client** (comunicación con MS-KPIs)
+- **Apache POI** (exportación Excel)
+- **OpenPDF** (exportación PDF)
+
+## Endpoints
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| `GET` | `/api/reportes` | Lista todos los reportes |
+| `GET` | `/api/reportes/kpis/{codigo}` | Consulta KPI con fallback a MS-KPIs |
+| `GET` | `/api/reportes/dashboard` | Esquema del dashboard |
+| `GET` | `/api/reportes/export/excel` | Exportar a Excel |
+| `GET` | `/api/reportes/export/pdf` | Exportar a PDF |
+
+## Ejecutar en desarrollo
 
 ```shell script
 ./mvnw quarkus:dev
 ```
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+La aplicación queda en `http://localhost:8084`. Swagger UI en `http://localhost:8084/q/swagger-ui/`.
 
-## Packaging and running the application
-
-The application can be packaged using:
+## Empaquetar y ejecutar
 
 ```shell script
 ./mvnw package
+java -jar target/quarkus-app/quarkus-run.jar
 ```
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+## Configuración
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+Las propiedades principales están en `src/main/resources/application.properties`:
 
-If you want to build an _über-jar_, execute the following command:
-
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
-
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
-
-## Creating a native executable
-
-You can create a native executable using:
-
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/ms-reportes-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- Hibernate Validator ([guide](https://quarkus.io/guides/validation)): Validate object properties (field, getter) and method parameters for your beans (REST, CDI, Jakarta Persistence)
-- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Document your REST APIs with OpenAPI - comes with Swagger UI
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplify your persistence code for Hibernate ORM via the active record or the repository pattern
-- JDBC Driver - PostgreSQL ([guide](https://quarkus.io/guides/datasource)): Connect to the PostgreSQL database via JDBC
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
-
-### REST
-
-Easily start your REST Web Services
-
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+- Puerto: `8084`
+- PostgreSQL: `reportes_db` (DevServices automático en dev/test)
+- MS-KPIs: `http://localhost:8085`
