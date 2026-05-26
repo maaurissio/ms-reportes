@@ -20,6 +20,7 @@ MS-REPORTES expone endpoints REST para que el BFF consulte KPIs, construya dashb
 | Método | Ruta | Descripción |
 |--------|------|-------------|
 | `GET` | `/api/reportes` | Lista todos los reportes |
+| `POST` | `/api/reportes` | Crea un nuevo reporte en la BD |
 | `GET` | `/api/reportes/kpis/{codigo}` | Consulta KPI con fallback a MS-KPIs |
 | `GET` | `/api/reportes/dashboard` | Esquema del dashboard |
 | `GET` | `/api/reportes/export/excel` | Exportar a Excel |
@@ -31,7 +32,7 @@ MS-REPORTES expone endpoints REST para que el BFF consulte KPIs, construya dashb
 ./mvnw quarkus:dev
 ```
 
-La aplicación queda en `http://localhost:8084`. Swagger UI en `http://localhost:8084/q/swagger-ui/`.
+La aplicación queda en `http://localhost:8084`. Swagger UI en `http://localhost:8084/swagger-ui`.
 
 ## Empaquetar y ejecutar
 
@@ -45,5 +46,7 @@ java -jar target/quarkus-app/quarkus-run.jar
 Las propiedades principales están en `src/main/resources/application.properties`:
 
 - Puerto: `8084`
-- PostgreSQL: `reportes_db` (DevServices automático en dev/test)
+- PostgreSQL: `reportes_db` (DevServices automático en dev/test con imagen `postgres:16`)
 - MS-KPIs: `http://localhost:8085`
+
+> Este microservicio sigue la estructura del **ArchetypeGrupoCordillera** para homogeneizar la configuración entre todos los microservicios del equipo.
