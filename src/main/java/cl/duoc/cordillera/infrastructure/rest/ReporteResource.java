@@ -84,6 +84,26 @@ public class ReporteResource {
         return Response.status(Response.Status.CREATED).entity(reporte).build();
     }
 
+    @DELETE
+    @Path("/{id}")
+    @Transactional
+    public Response deleteReporte(@PathParam("id") Long id) {
+        boolean deleted = Reporte.deleteById(id);
+        if (!deleted) {
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity(Map.of("error", "Reporte con id " + id + " no encontrado"))
+                    .build();
+        }
+        return Response.noContent().build();
+    }
+
+    @DELETE
+    @Transactional
+    public Response deleteAllReportes() {
+        long count = Reporte.deleteAll();
+        return Response.ok(Map.of("eliminados", count)).build();
+    }
+
     /**
      * Endpoint para descargar el reporte gerencial consolidado en formato de Excel real.
      *
