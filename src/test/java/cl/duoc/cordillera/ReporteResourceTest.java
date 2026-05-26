@@ -20,7 +20,7 @@ class ReporteResourceTest {
           .when().get("/api/reportes/dashboard")
           .then()
              .statusCode(200)
-             .body("titulo", is("Plataforma de Monitoreo Gerencial - Universidad Cordillera"))
+             .body("titulo", is("Plataforma de Monitoreo Inteligente - Grupo Cordillera"))
              .body("kpis", notNullValue());
     }
 
